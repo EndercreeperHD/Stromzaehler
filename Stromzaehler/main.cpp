@@ -45,7 +45,7 @@ void stromzaehler() {
 
 void controller(){
 	Controller c1("127.0.0.1", 4321, 4711, 2);
-	c1.ablesenZaehler(2);
+	c1.ablesenZaehler(1);
 	system("pause"); // Nur für die X-Modem.exe notwendig, damit das Konsolenfenster geöffnet bleibt.
 }
 
