@@ -109,7 +109,7 @@ int Controller::berechnePruefziffer(int *werte){
 			pruefziffer += werte[i] * 2;
 		}
 		else {
-			pruefziffer += werte[i] * 2;
+			pruefziffer += werte[i] * 3;
 		}
 	}
 	pruefziffer %= 10;
