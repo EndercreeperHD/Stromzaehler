@@ -58,8 +58,8 @@ int* Controller::ablesenZaehler(int nr){
 	// Entferne die Steuerzeichen STX und ETX und speichere den string in die Variable "daten"
 	// Siehe Testprogramm Controller: "Entferne STX und ETX 0;0;0;2;3;4;5;6;4;2;2;1;2;1;1;0;2;1;1;0;1;2;2;0"
 	string daten = nachricht;
-	//daten.erase(daten.size()-1,1);
-	//daten.erase(0,1);
+	daten.erase(daten.size()-1,1);
+	daten.erase(0,1);
 
 	// To Do 
 	// Ueberpruefe, ob die Fehlermeldung "ERROR" enthalten ist. Geben dann 99 als Fehlercode zurück.
@@ -74,15 +74,22 @@ int* Controller::ablesenZaehler(int nr){
 	// To Do Ueberpruefe, ob das Steuerzeichen 'ETX' gesendet wurde. Geben dann nullptr zurück. 
 	if (nachricht[nachricht.size()] == ETX) {
 		cout << "ETX nicht gefunden\n";
+		return nullptr;
 	}
 	// Ansonsten gebe das Integer-Feld zurück.
 
-	
-	int help = 1;
+	int help = 0;
 	int erg[24] = { 0 };
 	for (int i = 0; i < 24; i++) {
 		erg[i] = stoi(daten.substr(help, daten.find(';', help)));
 		help = daten.find(';', help) + 1;
+	}
+
+	if (berechnePruefziffer(erg) == daten[daten.size()]) cout << "Pruefziffer richtig\n";
+	else
+	{
+		cout << "Pruefziffer falsch\n";
+		//return nullptr;
 	}
 
 	// nicht Bestandteil der Aufgabe
@@ -96,8 +103,16 @@ int* Controller::ablesenZaehler(int nr){
 
 // 2.2 Aufgabe
 int Controller::berechnePruefziffer(int *werte){
-
 	int pruefziffer = 0;
+	for (int i = 0; i < 24;i++) {
+		if (i % 2 == 0) {
+			pruefziffer += werte[i] * 2;
+		}
+		else {
+			pruefziffer += werte[i] * 2;
+		}
+	}
+	pruefziffer %= 10;
 	return pruefziffer;
 }
 
